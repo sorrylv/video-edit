@@ -1,0 +1,46 @@
+{
+  "name": "remix-workbench",
+  "productName": "混剪工作台",
+  "version": "1.2.2",
+  "description": "本地视频素材、模板与批量混剪工作台",
+  "author": "Remix Workbench",
+  "private": true,
+  "type": "module",
+  "main": "dist/desktop/electron/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.desktop.json && vite build && node scripts/build-live-photo.mjs",
+    "check": "tsc -p tsconfig.desktop.json --noEmit && tsc -p tsconfig.json --noEmit",
+    "test": "npm run check && npm run build && node scripts/verify-media.mjs && node scripts/verify-planner.mjs && node scripts/verify-v11.mjs && node scripts/verify-live-photos.mjs && node scripts/verify-recovery.mjs && electron scripts/verify-desktop.mjs",
+    "start": "npm run build && electron .",
+    "media:stage": "node scripts/stage-media.mjs",
+    "package": "npm run build && npm run media:stage && electron-forge package",
+    "make": "npm run build && npm run media:stage && electron-forge make",
+    "make:legacy": "npm run build && npm run media:stage && node scripts/make-legacy.mjs"
+  },
+  "dependencies": {
+    "electron-squirrel-startup": "^1.0.1"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "^7.10.0",
+    "@electron-forge/maker-dmg": "^7.10.0",
+    "@electron-forge/maker-squirrel": "^7.10.0",
+    "@electron/packager": "^18.4.4",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@types/node": "^22.19.0",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "electron": "45.7.0",
+    "lucide-react": "^0.562.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.8"
+  },
+  "config": {
+    "forge": "./forge.config.cjs"
+  },
+  "engines": {
+    "node": ">=22.16.0"
+  }
+}
